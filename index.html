@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人名片 · 薇尔莉特伊芙加登</title>
+<style>
+  :root {
+    --bg-start: #667eea;
+    --bg-mid: #764ba2;
+    --bg-end: #f093fb;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --name: #2d2a4a;
+    --handle: #8b86a8;
+    --title-color: #764ba2;
+    --title-bg: rgba(118, 75, 162, 0.08);
+    --bio: #5a5670;
+    --label: #a09bb8;
+    --skill-color: #5a5670;
+    --skill-bg: #f2f0f8;
+    --skill-border: #e6e2f0;
+    --skill-active: #764ba2;
+    --footer: #b0abc4;
+    --ghost-bg: #fff;
+    --ghost-color: #764ba2;
+    --ghost-border: #e0dcf0;
+    --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    --theme-btn-bg: rgba(255, 255, 255, 0.85);
+  }
+  body.dark {
+    --bg-start: #1a1a2e;
+    --bg-mid: #16213e;
+    --bg-end: #0f3460;
+    --card-bg: rgba(32, 35, 58, 0.95);
+    --name: #eef2ff;
+    --handle: #9aa6cc;
+    --title-color: #b9a8ff;
+    --title-bg: rgba(185, 168, 255, 0.15);
+    --bio: #c7cbe0;
+    --label: #8b86a8;
+    --skill-color: #d0d4e8;
+    --skill-bg: rgba(255, 255, 255, 0.08);
+    --skill-border: rgba(255, 255, 255, 0.16);
+    --skill-active: #b9a8ff;
+    --footer: #7a7594;
+    --ghost-bg: rgba(255, 255, 255, 0.08);
+    --ghost-color: #b9a8ff;
+    --ghost-border: rgba(185, 168, 255, 0.35);
+    --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --theme-btn-bg: rgba(255, 255, 255, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+    transition: background 0.4s;
+  }
+  .theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--theme-btn-bg);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, background 0.4s;
+  }
+  .theme-btn:hover { transform: rotate(20deg) scale(1.08); }
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px 36px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: background 0.4s;
+  }
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(118, 75, 162, 0.4);
+  }
+  .name {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--name);
+    margin-bottom: 4px;
+    transition: color 0.4s;
+  }
+  .handle { font-size: 13px; color: var(--handle); margin-bottom: 12px; }
+  .title {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--title-color);
+    background: var(--title-bg);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .bio {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--bio);
+    margin-bottom: 24px;
+  }
+  .section-label {
+    font-size: 11px;
+    color: var(--label);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .skill {
+    font-size: 12px;
+    color: var(--skill-color);
+    background: var(--skill-bg);
+    border: 1px solid var(--skill-border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s;
+  }
+  .skill:hover { transform: translateY(-2px); }
+  .skill.active {
+    background: var(--skill-active);
+    color: #fff;
+    border-color: var(--skill-active);
+    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(118, 75, 162, 0.3);
+  }
+  .btn-ghost {
+    background: var(--ghost-bg);
+    color: var(--ghost-color);
+    border: 1px solid var(--ghost-border);
+  }
+  .footer {
+    font-size: 11px;
+    color: var(--footer);
+    margin-top: 28px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(45, 42, 74, 0.95);
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 480px) {
+    .card { padding: 32px 24px; }
+    .name { font-size: 22px; }
+    .avatar { width: 84px; height: 84px; font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" title="切换明暗主题">🌙</button>
+
+<div class="card">
+  <div class="avatar">薇</div>
+  <div class="name">薇尔莉特伊芙加登</div>
+  <div class="handle">Violet Evergarden</div>
+  <div class="title">🎓 计算机专业学生 · Vibe Coding 实践者</div>
+
+  <p class="bio">
+    热爱技术，正在系统学习 Git / GitHub 与前端开发。<br>
+    相信「说清楚要什么，AI 来写代码」的全新开发方式。
+  </p>
+
+  <div class="section-label">技能标签（点一下试试）</div>
+  <div class="skills" id="skills">
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">Git & GitHub</span>
+    <span class="skill">Vibe Coding</span>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/RapiVioletEvergardenMikasaAckerman" target="_blank" rel="noopener">GitHub 主页</a>
+    <a class="btn btn-ghost" href="mailto:524702219@qq.com">发邮件</a>
+    <button class="btn btn-ghost" id="copyBtn">复制邮箱</button>
+  </div>
+
+  <div class="footer">Made with Vibe Coding ✨</div>
+</div>
+
+<div class="toast" id="toast">邮箱已复制 ✓</div>
+
+<script>
+  const EMAIL = '524702219@qq.com';
+
+  // 功能 1：明暗主题切换
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    localStorage.setItem('card-theme', dark ? 'dark' : 'light');
+  }
+  applyTheme(localStorage.getItem('card-theme') === 'dark');
+  themeBtn.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+  // 功能 2：技能标签点击高亮（可多选）
+  document.querySelectorAll('#skills .skill').forEach(s => {
+    s.onclick = () => s.classList.toggle('active');
+  });
+
+  // 功能 3：复制邮箱
+  const toast = document.getElementById('toast');
+  document.getElementById('copyBtn').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  };
+</script>
+</body>
+</html>
